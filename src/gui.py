@@ -44,12 +44,23 @@ class AzulGUI:
 
     def monta(self):
         tabuleiro = self.document.body
+        expositores = html.SECTION(
+            [
+                html.DIV(
+                    [html.DIV(Class="has-background-white tile-slot") for _ in range(4)],
+                    Class="expositor",
+                )
+                for _ in range(5)
+            ] + [html.SECTION(Class="centro-expositores", aria_label="Centro de ladrilhos")],
+            Class="expositores",
+            aria_label="Expositores",
+        )
         escada = PorLadrilhos().monta()
         grade = html.DIV(
             [html.DIV(Class="has-background-white tile-slot") for _ in range(25)],
             Class="por-parede",
         )
-        grupos = [escada, grade]
+        grupos = [expositores, escada, grade]
         tabu_box = html.DIV(grupos, Class="grupos-ladrilhos")
         tabuleiro <= tabu_box
         print("tabuleiro")

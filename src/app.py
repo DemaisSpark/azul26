@@ -42,6 +42,38 @@ BODY = '''
             gap: 16px;
             overflow-x: auto;
         }
+        .expositores {
+            position: relative;
+            flex: 0 0 344px;
+            min-height: 326px;
+            border-right: 2px solid #ccc;
+        }
+        .expositor, .centro-expositores {
+            position: absolute;
+            transform: translate(-50%, -50%);
+        }
+        .expositor {
+            display: grid;
+            grid-template-columns: repeat(2, 40px);
+            gap: 6px;
+            padding: 8px;
+            border: 1px solid #8e775f;
+            border-radius: 6px;
+            background-color: #baa080;
+        }
+        .expositor:nth-child(1) { left: 50%; top: 17%; }
+        .expositor:nth-child(2) { left: 84%; top: 39%; }
+        .expositor:nth-child(3) { left: 71%; top: 83%; }
+        .expositor:nth-child(4) { left: 29%; top: 83%; }
+        .expositor:nth-child(5) { left: 16%; top: 39%; }
+        .centro-expositores {
+            left: 50%;
+            top: 50%;
+            width: 104px;
+            height: 104px;
+            border: 2px dashed #8e775f;
+            border-radius: 50%;
+        }
         .por-modelo {
             display: flex;
             align-items: flex-end;
